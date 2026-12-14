@@ -21,7 +21,33 @@ Not supported: maps, rooms, zones, scheduling or mop settings. For a full-featur
 ## Requirements
 
 - Home Assistant 2025.1 or newer.
-- The robot's IP address (give it a fixed IP in your router) and its **miIO token** (32 hexadecimal characters). The easiest way to get the token is [Xiaomi Cloud Tokens Extractor](https://github.com/PiotrMachowski/Xiaomi-cloud-tokens-extractor), using the account and region where the robot is registered in the Mi Home / Xiaomi Home app.
+- The robot's IP address (give it a fixed IP in your router) and its **miIO token** (32 hexadecimal characters). See [Getting the token](#getting-the-token).
+
+## Getting the token
+
+The token is created by Xiaomi when the robot is added to the Mi Home / Xiaomi Home app, and it is stored in the Xiaomi cloud. You only need to get it once; after that this integration works without the cloud.
+
+### Option 1: from the official Xiaomi Home integration
+
+If you use (or install) Xiaomi's official [Xiaomi Home integration](https://github.com/XiaoMi/ha_xiaomi_home) and log in with the account where the robot is registered, it downloads the tokens of all your devices and keeps them in a file inside your Home Assistant configuration folder:
+
+```
+config/.storage/xiaomi_home/miot_devices/<user id>_<region>.dict
+```
+
+To read it, run this in a Home Assistant terminal (for example the *Terminal & SSH* add-on, or `docker exec -it homeassistant sh` for a container install):
+
+```sh
+grep -oE '"(name|model|token)": "[^"]*"' /config/.storage/xiaomi_home/miot_devices/*.dict
+```
+
+It prints the name, model and token of each device, in that order. Look for the `dreame.vacuum.mc1808` model and copy the token that follows it. You can also open the file with the *File editor* or *Studio Code Server* add-ons and search for `token` next to the robot's name.
+
+Once this integration is set up, you can remove the Xiaomi Home integration or disable its vacuum entities so the robot is not controlled twice. The token stays valid as long as the robot is not reset or re-paired in the app.
+
+### Option 2: Xiaomi Cloud Tokens Extractor
+
+[Xiaomi Cloud Tokens Extractor](https://github.com/PiotrMachowski/Xiaomi-cloud-tokens-extractor) (Windows program or Python script) logs in to your Xiaomi account and lists every device with its IP address and token. Choose the server region where the robot is registered (for example `de` for Europe).
 
 ## Installation
 
@@ -53,7 +79,18 @@ Integración para Home Assistant que controla en **local** el **Dreame / Xiaomi 
 
 **Qué incluye:** entidad de aspirador (empezar, parar, pausa, volver a la base, localizar y potencia), sensores (batería, estado, carga, código de error, vida del filtro y de los cepillos, superficie, tiempo y número de limpiezas), selector de potencia y botones para localizar y reiniciar los consumibles. Se configura desde la interfaz y está traducida al español.
 
-**Qué hace falta:** la IP del robot (mejor fija, reservada en el router) y su **token miIO**, que se puede sacar con [Xiaomi Cloud Tokens Extractor](https://github.com/PiotrMachowski/Xiaomi-cloud-tokens-extractor) usando la cuenta y la región donde está dado de alta el robot.
+**Qué hace falta:** la IP del robot (mejor fija, reservada en el router) y su **token miIO** (32 caracteres).
+
+**Cómo sacar el token:**
+
+- **Con la integración oficial [Xiaomi Home](https://github.com/XiaoMi/ha_xiaomi_home):** al iniciar sesión con la cuenta donde está el robot, descarga los tokens de todos tus aparatos y los guarda en `config/.storage/xiaomi_home/miot_devices/<id de usuario>_<región>.dict`. Para verlos, ejecuta en un terminal de Home Assistant (complemento *Terminal & SSH*, o `docker exec -it homeassistant sh` si usas Docker):
+
+  ```sh
+  grep -oE '"(name|model|token)": "[^"]*"' /config/.storage/xiaomi_home/miot_devices/*.dict
+  ```
+
+  Saca el nombre, el modelo y el token de cada aparato, en ese orden: copia el token que va detrás de `dreame.vacuum.mc1808`. También puedes abrir el archivo con los complementos *File editor* o *Studio Code Server* y buscar `token` junto al nombre del robot. Una vez configurada esta integración, puedes quitar Xiaomi Home o desactivar sus entidades del aspirador. El token sigue valiendo mientras no reinicies de fábrica el robot ni lo vuelvas a vincular en la app.
+- **Con [Xiaomi Cloud Tokens Extractor](https://github.com/PiotrMachowski/Xiaomi-cloud-tokens-extractor):** programa para Windows o script de Python que entra en tu cuenta de Xiaomi y lista todos tus aparatos con su IP y su token. Elige la región donde está dado de alta el robot (en Europa, `de`).
 
 **Instalación:** en HACS → ⋮ → **Repositorios personalizados** → añade `https://github.com/Carlos-fraile/ha-dreame-1c-local` como **Integración**, instálala y reinicia Home Assistant. Después: Ajustes → Dispositivos y servicios → **Añadir integración** → **Dreame 1C local**.
 
