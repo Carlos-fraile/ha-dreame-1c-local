@@ -1,0 +1,85 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Dreame 1C (local)",
+        "description": "Enter the robot's IP address and its 32-character miIO token. Give the robot a fixed IP (DHCP reservation) in your router.",
+        "data": {
+          "host": "IP address",
+          "token": "Token",
+          "name": "Name"
+        }
+      },
+      "unsupported": {
+        "title": "Untested model",
+        "description": "The robot reports model `{model}`. This integration has only been tested with `dreame.vacuum.mc1808` (Dreame / Mi Robot Vacuum-Mop 1C). Other models may use different commands. Continue anyway?"
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not talk to the robot. Check the IP address and the token, and that the robot is awake and on the same network.",
+      "invalid_token": "The token must be 32 hexadecimal characters."
+    },
+    "abort": {
+      "already_configured": "This robot is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Options",
+        "data": {
+          "scan_interval": "Polling interval (seconds)"
+        },
+        "data_description": {
+          "scan_interval": "Polling more often than every 60 s can make the robot drop off Wi-Fi."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status": {
+        "name": "Status",
+        "state": {
+          "cleaning": "Cleaning",
+          "idle": "Idle",
+          "paused": "Paused",
+          "returning": "Returning to dock",
+          "charging": "Charging"
+        }
+      },
+      "charging": {
+        "name": "Charging state",
+        "state": {
+          "charging": "Charging",
+          "not_charging": "Not charging",
+          "going_to_charge": "Going to charge"
+        }
+      },
+      "error_code": { "name": "Error code" },
+      "filter_left": { "name": "Filter left" },
+      "main_brush_left": { "name": "Main brush left" },
+      "side_brush_left": { "name": "Side brush left" },
+      "total_area": { "name": "Total cleaned area" },
+      "total_time": { "name": "Total cleaning time" },
+      "total_cleanings": { "name": "Total cleanings" }
+    },
+    "select": {
+      "suction_level": {
+        "name": "Suction level",
+        "state": {
+          "silent": "Silent",
+          "standard": "Standard",
+          "medium": "Medium",
+          "turbo": "Turbo"
+        }
+      }
+    },
+    "button": {
+      "locate": { "name": "Locate" },
+      "reset_filter": { "name": "Reset filter" },
+      "reset_main_brush": { "name": "Reset main brush" },
+      "reset_side_brush": { "name": "Reset side brush" }
+    }
+  }
+}
