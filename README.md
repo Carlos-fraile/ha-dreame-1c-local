@@ -10,7 +10,7 @@ Home Assistant integration to control the **Dreame / Xiaomi Mi Robot Vacuum-Mop 
 ## Features
 
 - **Vacuum** entity: start, stop, pause, return to dock, locate, suction level.
-- **Sensors**: battery, status, charging state, error code, filter / main brush / side brush life, total cleaned area, total cleaning time and number of cleanings.
+- **Sensors**: battery, status, charging state, error code, filter / main brush / side brush life (% and hours left), total cleaned area, total cleaning time and number of cleanings.
 - **Select**: suction level (Silent / Standard / Medium / Turbo).
 - **Buttons**: locate, reset filter, reset main brush, reset side brush.
 - Set up from the UI; English and Spanish translations.
@@ -77,7 +77,7 @@ Options: polling interval (default 60 s, minimum 30 s).
 
 Integración para Home Assistant que controla en **local** el **Dreame / Xiaomi Mi Robot Vacuum-Mop 1C** (`dreame.vacuum.mc1808`) por el protocolo miIO/MIoT, sin pasar por la nube de Xiaomi.
 
-**Qué incluye:** entidad de aspirador (empezar, parar, pausa, volver a la base, localizar y potencia), sensores (batería, estado, carga, código de error, vida del filtro y de los cepillos, superficie, tiempo y número de limpiezas), selector de potencia y botones para localizar y reiniciar los consumibles. Se configura desde la interfaz y está traducida al español.
+**Qué incluye:** entidad de aspirador (empezar, parar, pausa, volver a la base, localizar y potencia), sensores (batería, estado, carga, código de error, vida del filtro y de los cepillos (en % y horas restantes), superficie, tiempo y número de limpiezas), selector de potencia y botones para localizar y reiniciar los consumibles. Se configura desde la interfaz y está traducida al español.
 
 **Qué hace falta:** la IP del robot (mejor fija, reservada en el router) y su **token miIO** (32 caracteres).
 

@@ -56,13 +56,36 @@
           "going_to_charge": "Yendo a cargar"
         }
       },
-      "error_code": { "name": "Código de error" },
-      "filter_left": { "name": "Vida del filtro" },
-      "main_brush_left": { "name": "Vida del cepillo principal" },
-      "side_brush_left": { "name": "Vida del cepillo lateral" },
-      "total_area": { "name": "Superficie total limpiada" },
-      "total_time": { "name": "Tiempo total de limpieza" },
-      "total_cleanings": { "name": "Limpiezas totales" }
+      "error_code": {
+        "name": "Código de error"
+      },
+      "filter_left": {
+        "name": "Vida del filtro"
+      },
+      "main_brush_left": {
+        "name": "Vida del cepillo principal"
+      },
+      "side_brush_left": {
+        "name": "Vida del cepillo lateral"
+      },
+      "total_area": {
+        "name": "Superficie total limpiada"
+      },
+      "total_time": {
+        "name": "Tiempo total de limpieza"
+      },
+      "total_cleanings": {
+        "name": "Limpiezas totales"
+      },
+      "filter_hours": {
+        "name": "Filtro: tiempo restante"
+      },
+      "main_brush_hours": {
+        "name": "Cepillo principal: tiempo restante"
+      },
+      "side_brush_hours": {
+        "name": "Cepillo lateral: tiempo restante"
+      }
     },
     "select": {
       "suction_level": {
@@ -76,10 +99,18 @@
       }
     },
     "button": {
-      "locate": { "name": "Localizar" },
-      "reset_filter": { "name": "Reiniciar filtro" },
-      "reset_main_brush": { "name": "Reiniciar cepillo principal" },
-      "reset_side_brush": { "name": "Reiniciar cepillo lateral" }
+      "locate": {
+        "name": "Localizar"
+      },
+      "reset_filter": {
+        "name": "Reiniciar filtro"
+      },
+      "reset_main_brush": {
+        "name": "Reiniciar cepillo principal"
+      },
+      "reset_side_brush": {
+        "name": "Reiniciar cepillo lateral"
+      }
     }
   }
 }

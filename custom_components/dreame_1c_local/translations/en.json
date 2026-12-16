@@ -56,13 +56,36 @@
           "going_to_charge": "Going to charge"
         }
       },
-      "error_code": { "name": "Error code" },
-      "filter_left": { "name": "Filter left" },
-      "main_brush_left": { "name": "Main brush left" },
-      "side_brush_left": { "name": "Side brush left" },
-      "total_area": { "name": "Total cleaned area" },
-      "total_time": { "name": "Total cleaning time" },
-      "total_cleanings": { "name": "Total cleanings" }
+      "error_code": {
+        "name": "Error code"
+      },
+      "filter_left": {
+        "name": "Filter left"
+      },
+      "main_brush_left": {
+        "name": "Main brush left"
+      },
+      "side_brush_left": {
+        "name": "Side brush left"
+      },
+      "total_area": {
+        "name": "Total cleaned area"
+      },
+      "total_time": {
+        "name": "Total cleaning time"
+      },
+      "total_cleanings": {
+        "name": "Total cleanings"
+      },
+      "filter_hours": {
+        "name": "Filter time left"
+      },
+      "main_brush_hours": {
+        "name": "Main brush time left"
+      },
+      "side_brush_hours": {
+        "name": "Side brush time left"
+      }
     },
     "select": {
       "suction_level": {
@@ -76,10 +99,18 @@
       }
     },
     "button": {
-      "locate": { "name": "Locate" },
-      "reset_filter": { "name": "Reset filter" },
-      "reset_main_brush": { "name": "Reset main brush" },
-      "reset_side_brush": { "name": "Reset side brush" }
+      "locate": {
+        "name": "Locate"
+      },
+      "reset_filter": {
+        "name": "Reset filter"
+      },
+      "reset_main_brush": {
+        "name": "Reset main brush"
+      },
+      "reset_side_brush": {
+        "name": "Reset side brush"
+      }
     }
   }
 }
